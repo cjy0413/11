@@ -1,31 +1,16 @@
 #include <stdio.h>
 
 int main(void) {
-    int i = 10;
-    char c = 'a';
+    int i = 4; // 교수님의 지시대로 나중에 이 숫자를 300으로 변경해서도 실행해 볼 것입니다.
     
-    // 정수형 포인터 변수 iptr 선언;[cite: 55]
-    int *iptr;
-    // iptr이 i를 가리키게 함; (참조 연산자 '&' 사용)
-    iptr = &i;
+    int *pi = &i; // 4 byte 크기만큼 읽을 수 있는 int형 포인터입니다.
     
-    // 문자형 포인터 변수 cptr 선언;[cite: 55]
-    char *cptr;
-    // cptr이 c를 가리키게 함;[cite: 55]
-    cptr = &c;
+    // 1 byte 크기만 읽을 수 있는 char형 포인터에 4바이트짜리 변수 i의 주소를 넣습니다.
+    // (에러를 막기 위해 (char *)를 붙여주었습니다.)
+    char *pc = (char *)&i; 
     
-    // 정수형 포인터 변수 iptr2 선언;[cite: 55]
-    int *iptr2;
-    // iptr2가 iptr이 가리키는 곳을 동일하게 가리키게 함;[cite: 55]
-    iptr2 = iptr;
-    
-    // %p는 포인터(메모리 주소)를 출력할 때 사용하는 서식입니다[cite: 55].
-    // sizeof()는 해당 변수가 차지하는 메모리 크기를 알려줍니다[cite: 55].
-    printf("i: %p\n%p (size:%i)\n", iptr, &i, (int)sizeof(iptr));
-    printf("c: %p\n%p (size:%i)\n", cptr, &c, (int)sizeof(cptr));
-    
-    // * 연산자(간접 참조 연산자)를 사용하면 포인터가 가리키는 곳의 '값'을 가져옵니다[cite: 53, 55].
-    printf("iptr2: %p, %i\n", iptr2, *iptr2);
+    // * 기호를 써서 포인터가 가리키는 곳으로 찾아가 실제 '값'을 읽어옵니다[cite: 56].
+    printf("%i, %i, %i\n", i, *pi, *pc);
     
     return 0;
 }

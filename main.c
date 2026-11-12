@@ -1,24 +1,32 @@
 #include <stdio.h>
 
-// 매개변수로 일반 변수가 아닌 '포인터(주소)'를 받습니다.
-void swap(int *x, int *y) {
-    int temp;
-    
-    // *x와 *y를 사용하여 포인터가 가리키는 '원본' 값을 직접 수정합니다[cite: 57].
-    temp = *x; 
-    *x = *y;   
-    *y = temp; 
-}
-
 int main(void) {
-    int a = 3;
-    int b = 5;
+    int i;
+    int grade[5];
+    int sum = 0;
     
-    // 함수를 부를 때 값이 아닌 주소(&a, &b)를 넘겨줍니다[cite: 57].
-    swap(&a, &b);
-    
-    // 원본 a와 b의 값이 실제로 서로 바뀌었는지 확인합니다[cite: 57].
-    printf("a:%i, b:%i\n", a, b);
-    
+    // 포인터 변수 ptr을 만들고, grade 배열의 시작 주소를 연결해 줍니다.
+    int *ptr = grade; 
+
+    // 1. 반복문을 통해 5번의 값을 입력받아 grade 배열에 저장합니다.
+    for (i = 0; i < 5; i++) {
+        printf("input value (%i): ", i);
+        scanf("%d", &grade[i]);
+    }
+
+    printf("\n"); // 출력 결과를 깔끔하게 보기 위해 줄바꿈 추가
+
+    // 2. 반복문 및 포인터 문법을 통해 배열 값 출력 및 합계 계산[cite: 58]
+    for (i = 0; i < 5; i++) {
+        // 배열 기호(grade[i]) 대신 포인터 연산(*(ptr + i))을 사용하여 값을 꺼냅니다.
+        printf("grade [%i] = %d\n", i, *(ptr + i));
+        
+        // 포인터가 가리키는 값을 sum에 누적해서 더합니다.
+        sum += *(ptr + i); 
+    }
+
+    // 3. 총합을 5로 나누어 평균값을 출력합니다[cite: 58].
+    printf("average: %d\n", sum / 5);
+
     return 0;
 }
